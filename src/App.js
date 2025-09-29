@@ -1,5 +1,6 @@
 import React from "react";
 import booksService from "./service/booksService";
+import { loginUser } from "./service/loginService";
 
 function App() {
   const handleFetchBooks = async () => {
@@ -20,12 +21,21 @@ function App() {
       console.error("Error adding book:", error);
     }
   };
+  const handleLogin = async () => {
+    try {
+      const token = await loginUser("michal", "1234");
+       alert("Login successful! Token saved to localStorage.");
+    } catch (err) {
+      alert("Login failed!");
+    }
+  };
 
   return (
     <div className="App">
       <h1>ספרים</h1>
-      <button onClick={handleFetchBooks}>משוך ספרים</button>
-      <button onClick={handleAddBook}>הוסף ספר</button>
+      <button onClick={handleLogin}>Login</button>
+      <button onClick={handleFetchBooks}>fetchBooks</button>
+      <button onClick={handleAddBook}>addBook</button>
     </div>
   );
 }
