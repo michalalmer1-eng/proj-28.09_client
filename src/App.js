@@ -1,6 +1,6 @@
 import React from "react";
 import booksService from "./service/booksService";
-import { loginUser } from "./service/loginService";
+import { loginUser,logoutUser } from "./service/loginService";
 
 function App() {
   const handleFetchBooks = async () => {
@@ -29,11 +29,20 @@ function App() {
       alert("Login failed!");
     }
   };
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      alert("Logout successful! Token removed from localStorage.");
+    } catch (err) {
+      alert("Logout failed!");
+    }
+  };
 
   return (
     <div className="App">
       <h1>ספרים</h1>
       <button onClick={handleLogin}>Login</button>
+      <button onClick={handleLogout}>Logout</button>
       <button onClick={handleFetchBooks}>fetchBooks</button>
       <button onClick={handleAddBook}>addBook</button>
     </div>

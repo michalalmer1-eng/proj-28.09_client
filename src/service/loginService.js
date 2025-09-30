@@ -16,3 +16,28 @@ export const loginUser = async (username, password) => {
     throw err;
   }
 };
+export const logoutUser = async () => {
+  try {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      console.warn("No token found in localStorage");
+      return;
+    }
+
+    await axios.post(
+      `${API_URL}/logout`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    localStorage.removeItem("token");
+    console.log("Logged out successfully");
+  } catch (err) {
+    console.error("Logout failed:", err.response?.data || err.message);
+    throw err;
+  }
+};
